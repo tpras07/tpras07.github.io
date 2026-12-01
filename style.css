@@ -68,3 +68,20 @@ footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
     .tabs button { flex: 1; padding: 7px 10px; }
     .work { margin-top: 36px; }
 }
+
+/* Inline project notes keep the overview compact and work without JavaScript. */
+.project-details { margin-top: 12px; max-width: 740px; }
+.project-details summary { width: fit-content; cursor: pointer; color: var(--green); font-size: 16px; text-decoration: underline; text-underline-offset: 4px; }
+.project-details summary:hover { color: var(--ink); }
+.project-details summary:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
+.project-detail-body { margin-top: 20px; padding-left: 20px; border-left: 1px solid var(--line); }
+.project-detail-body h4 { margin: 22px 0 7px; font-size: 17px; }
+.project-detail-body h4:first-child { margin-top: 0; }
+.project-detail-body ul { margin: 8px 0 16px; padding-left: 22px; }
+.project-detail-body li + li { margin-top: 7px; }
+.project-detail-body .project-note { font-size: 15px; color: #655f52; }
+.project-detail-body .project-credit { margin-top: 16px; font-size: 15px; color: #655f52; }
+.project-detail-body .project-source { margin-top: 14px; font-size: 16px; }
+@media (max-width: 540px) {
+    .project-detail-body { padding-left: 14px; }
+}

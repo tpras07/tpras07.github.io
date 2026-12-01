@@ -46,9 +46,29 @@
                     <h3><a href="https://github.com/tpras07/vectorheart">VectorHeart</a></h3>
                     <p>A research workspace bringing together a notebook, a canvas, and AI-assisted exploration.</p>
                 </article>
-                <article class="entry">
+                <article class="entry" id="memory-aging">
                     <h3><a href="https://github.com/tpras07/Data-Science-Project-1">Memory &amp; aging</a></h3>
-                    <p>Cleaning and analyzing a fictional dataset of 600 older adults with repeated memory tests and brain measures. A group project for <em>Intro to Data Science</em>.</p>
+                    <p>I worked on data cleaning for a fictional cohort of 600 adults over 60, followed across six years. Our group explored how hippocampal volume and cognitive test scores varied across diagnoses.</p>
+                    <details class="project-details">
+                        <summary>Analysis &amp; findings</summary>
+                        <div class="project-detail-body">
+                            <h4>Data preparation</h4>
+                            <p>The cleaning work addressed inconsistent diagnosis labels, hippocampal-volume unit scaling, and impossible MMSE scores above the test's maximum of 30. These checks made the diagnosis counts and volume comparisons more interpretable.</p>
+
+                            <h4>Exploratory analysis</h4>
+                            <p>Our group used distributions, diagnosis counts, line plots, scatter plots, and a correlation heat map to examine hippocampal volume, MMSE and MoCA scores, and other recorded variables. We compared the two cognitive tests around their screening cutoffs, with particular attention to mild cognitive impairment.</p>
+
+                            <h4>What the analysis showed</h4>
+                            <ul>
+                                <li>Smaller hippocampal volumes accompanied lower cognitive scores and more severe diagnoses, linking the structural and test-based measures in this dataset.</li>
+                                <li>Although MMSE scores tracked hippocampal volume, the scatter plots placed cases labeled with mild cognitive impairment above the screening cutoff. Tracking overall severity did not guarantee that the cutoff captured milder impairment.</li>
+                                <li>The analysis linked APOE4 to poorer cognition. </li>
+                            </ul>
+                            <p class="project-note">An exploratory class project using fictional data; these patterns are not clinical validation or evidence of causation.</p>
+                            <p class="project-credit">Group project with Kervendy Coicou, Sudivya Sah, and Amani Malisa for <em>Intro to Data Science</em>.</p>
+                            <p class="project-source"><a href="https://github.com/tpras07/Data-Science-Project-1">View the project on GitHub</a></p>
+                        </div>
+                    </details>
                 </article>
             </section>
             <section class="panel" id="research" aria-labelledby="tab-research">
