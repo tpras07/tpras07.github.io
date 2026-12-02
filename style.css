@@ -85,3 +85,5 @@ footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
 @media (max-width: 540px) {
     .project-detail-body { padding-left: 14px; }
 }
+.entry .project-links { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 15.5px; color: var(--green); }
+.project-links span { color: var(--muted); }

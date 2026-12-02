@@ -1,0 +1,4 @@
+*.pdf binary
+
+# Preserve the original downloadable plot exports byte for byte.
+"/restless earth project/*.svg" binary

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe5">
+  <meta name="description" content="A case study of 8,911 USGS earthquakes, from the deep Fiji–Tonga slab to the magnitude 7.4 Aleutian mainshock.">
+  <title>Restless Earth · Prasiddha Thapa</title>
+  <link rel="stylesheet" href="restless-earth.css">
+  <script src="restless-earth.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the case study</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="home-link" href="index.html" aria-label="Prasiddha Thapa, home">Prasiddha Thapa</a>
+      <nav aria-label="Primary"><a href="index.html#work">Work</a><a href="index.html#updates">Updates</a><a class="contact-nav" href="mailto:prasiddhathapa2025@gmail.com">Get in touch</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Restless Earth</span></nav>
+    <header class="case-cover">
+      <div class="cover-copy">
+        <p class="kicker ruled">Data science case study</p>
+        <h1>Restless Earth</h1>
+        <p>Off the Aleutian Islands, a single rupture accounted for more than half the estimated seismic moment of 8,911 earthquakes. What made that one event count for so much?</p>
+        <div class="cover-actions"><a class="button" href="#bias">Read the findings</a><a href="restless%20earth%20project/seismic-atlas-source/index.html">Open seismic atlas</a></div>
+      </div>
+      <figure class="relief">
+              <img src="images/aleutian-640.webp" srcset="images/aleutian-640.webp 640w, images/aleutian-1100.webp 1100w" sizes="(max-width: 680px) 94vw, (max-width: 1200px) 46vw, 536px" width="1100" height="688" alt="Shaded seafloor relief along the western Aleutian island arc.">
+              <span class="map-grid" aria-hidden="true"></span>
+              <span class="sea-name bering" aria-hidden="true">Bering Sea</span>
+              <span class="sea-name pacific" aria-hidden="true">North Pacific Ocean</span>
+              <span class="epicenter" aria-hidden="true"><i></i><b>M 7.4</b></span>
+              <figcaption><span>Aleutian Islands</span><span>51.77° N · 177.15° E</span></figcaption>
+            </figure>
+    </header>
+    <dl class="study-meta">
+      <div><dt>Catalog window</dt><dd>Nov 1 – Dec 1, 2026</dd></div>
+      <div><dt>Data source</dt><dd>USGS ComCat</dd></div>
+      <div><dt>Author</dt><dd>Prasiddha Thapa</dd></div>
+      <div><dt>Course</dt><dd>MATH 014 · Howard University</dd></div>
+    </dl>
+    <div class="reading-layout">
+      <nav class="contents" aria-label="Case study sections">
+        <p class="kicker">In this study</p>
+        <ul><li><a href="#bias">The catalog</a></li><li><a href="#underground">Below the surface</a></li><li><a href="#scaling">Measuring a rupture</a></li><li><a href="#aftershocks">The next 40 hours</a></li><li><a href="#atlas">Seismic atlas</a></li><li><a href="#sources">Sources &amp; slides</a></li></ul>
+      </nav>
+      <div class="chapters">
+        <section id="bias" class="chapter">
+          <p class="kicker">The catalog</p>
+          <h2>Which earthquakes make it onto the map?</h2>
+          <p>I started with 9,698 records from a 30-day USGS snapshot. Keeping complete, unique records left 9,164 events. Removing quarry blasts, explosions, ice quakes, and other non-earthquake events left <strong>8,911 earthquakes</strong>. I kept small events with negative local magnitudes.</p>
+          <figure class="study-figure"><a class="plot-link" href="restless%20earth%20project/global%20distribution.png" data-title="Global earthquake map" data-caption="Earthquakes cluster along plate margins and in regions with dense monitoring. The ring marks the M 7.4 mainshock." data-preview="images/global-earthquakes.webp" aria-label="Enlarge global earthquake map"><img src="images/global-earthquakes.webp" alt="Global earthquake locations colored by magnitude, with clusters along the Pacific Rim." width="1200" height="600" loading="lazy" decoding="async"><span class="enlarge">Enlarge</span></a><figcaption>Earthquakes recorded worldwide during the study window. Marker color indicates magnitude.</figcaption></figure>
+          <h3>A filter can move the apparent center of activity</h3>
+          <p>At the time of download, 24.2% of the earthquakes still had automatic solutions. Dropping those rows would remove 72.2% of Northern California’s records and only 29.0% of Alaska’s. I kept both statuses so differences in review practice wouldn’t decide which regions appeared most active.</p>
+          <details class="plots"><summary>Supporting figures <span>(5)</span></summary><ul>
+              <li><a class="plot-link" href="restless%20earth%20project/01_missing_values.svg" data-title="Missing measurements" data-caption="Horizontal uncertainty was missing in 311 records, depth uncertainty in 195, and magnitude uncertainty in 23.">Missing measurements</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/02_event_types.svg" data-title="Excluded event types" data-caption="The 253 excluded records included quarry blasts, explosions, ice quakes, and other events.">Excluded event types</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/03_review_status.svg" data-title="Reviewed and automatic records" data-caption="Of 8,911 earthquakes, 6,757 had been reviewed and 2,154 were automatic at the time of the snapshot.">Reviewed and automatic records</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/04_status_associations.svg" data-title="What predicts review status?" data-caption="The strongest associations were with the reporting network and the sources of magnitude and location.">What predicts review status?</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/05_network_review_status.svg" data-title="Review status by network" data-caption="A reviewed-only filter would discard 72.2% of Northern California records, 40.6% of Hawaii records, and 29.0% of Alaska records.">Review status by network</a></li>
+            </ul></details>
+        </section>
+        <section id="underground" class="chapter">
+          <p class="kicker">Below the surface</p>
+          <h2>Fiji–Tonga turns the depth profile upside down.</h2>
+          <p>Most earthquakes with classified depths fell within 70 km of the surface. Fiji–Tonga told a different story. Turning the map on its side revealed earthquakes tracing a descending tectonic plate to roughly 650 km deep.</p>
+          <figure class="depth-comparison"><figcaption>Share of earthquakes deeper than 300 km</figcaption>
+            <div class="bar-row"><span>Worldwide</span><div class="track"><i style="width:1%"></i></div><strong>1.0%</strong></div>
+            <div class="bar-row"><span>Fiji–Tonga</span><div class="track"><i style="width:76.6%"></i></div><strong>76.6%</strong></div>
+          </figure>
+          <p>Magnitude and depth were positively correlated across the catalog (<i>r</i> = 0.360). The relationship changed with the magnitude scale. For local magnitude it stayed positive (<i>r</i> = 0.253), while for body-wave magnitude it turned negative (<i>r</i> = −0.138). Small, deep events are also harder for networks to detect.</p>
+          <figure class="study-figure"><a class="plot-link" href="restless%20earth%20project/09_subsurface_cross_section.svg" data-title="Fiji–Tonga in cross-section" data-caption="The horizontal axis follows longitude. Depth increases downward, tracing a slab that reaches roughly 650 km below the surface." aria-label="Enlarge fiji–tonga in cross-section"><img src="restless%20earth%20project/09_subsurface_cross_section.svg" alt="Map of Fiji–Tonga epicenters above a cross-section showing the descending slab." width="666" height="509" loading="lazy" decoding="async"><span class="enlarge">Enlarge</span></a><figcaption>Fiji–Tonga in plan view and cross-section. Depth increases down the lower panel.</figcaption></figure>
+          <details class="plots"><summary>Supporting figures <span>(7)</span></summary><ul>
+              <li><a class="plot-link" href="restless%20earth%20project/07_full_depth_distribution.svg" data-title="Depths across the catalog" data-caption="The distribution peaks near the surface, with a much smaller cluster of earthquakes at depths of 500–650 km.">Depths across the catalog</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/08_shallow_depth_distribution.svg" data-title="Depths in the upper 70 km" data-caption="The most populated two-kilometer bins are near the surface.">Depths in the upper 70 km</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/10_regional_depth_comparison.svg" data-title="Global and Fiji–Tonga depth shares" data-caption="Among classified depths, 1.0% of global events were deep, compared with 76.6% in Fiji–Tonga.">Global and Fiji–Tonga depth shares</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/11_magnitude_depth_scatter.svg" data-title="Magnitude versus depth" data-caption="Across the catalog, magnitude and depth have a positive correlation of 0.360. Bands around 10 km reflect commonly assigned depths." data-preview="images/magnitude-depth.webp">Magnitude versus depth</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/12_shallow_magnitude_depth_scatter.svg" data-title="Magnitude versus shallow depth" data-caption="Among the 7,839 shallow events, the magnitude–depth correlation was 0.310." data-preview="images/shallow-depth.webp">Magnitude versus shallow depth</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/13_magnitude_by_depth_class.svg" data-title="Magnitude by depth class" data-caption="Median reported magnitudes were 1.60 for shallow events, 2.20 for intermediate events, and 4.30 for deep events.">Magnitude by depth class</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/14_stratified_magnitude_depth_correlation.svg" data-title="Correlation by magnitude scale" data-caption="The correlation was positive for local magnitude and negative for body-wave magnitude.">Correlation by magnitude scale</a></li>
+            </ul></details>
+        </section>
+        <section id="scaling" class="chapter">
+          <p class="kicker">Measuring a rupture</p>
+          <h2>One earthquake outweighed thousands.</h2>
+          <p>Small earthquakes dominate the count. Seismic moment measures the size of a rupture using rock rigidity, fault area, and slip. Because magnitude is logarithmic, a few large events can dominate the total. The shares below are estimates derived from the catalog’s reported magnitudes, which span several scales.</p>
+          <figure class="moment-chart">
+            <figcaption>Share of the catalog’s estimated seismic moment</figcaption>
+            <div class="moment-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <ul><li><i></i><span>M 7.4 Aleutian mainshock</span><strong>58.44%</strong></li><li><i></i><span>Next four largest earthquakes</span><strong>25.14%</strong></li><li><i></i><span>Remaining 8,906 earthquakes</span><strong>16.42%</strong></li></ul>
+          </figure>
+          <h3>How often do larger events occur?</h3>
+          <p>I fit the Gutenberg–Richter relationship within Alaska’s network using one magnitude scale. Above the estimated completeness threshold of M 2.0, the fitted slope was 0.744. That corresponds to roughly five and a half times fewer earthquakes for each whole step up in magnitude.</p>
+          <details class="plots"><summary>Supporting figures <span>(6)</span></summary><ul>
+              <li><a class="plot-link" href="restless%20earth%20project/18_largest_earthquake_contributions.svg" data-title="Moment by earthquake" data-caption="The M 7.4 mainshock contributed 58.44% of the estimated total. The next four earthquakes together contributed 25.14%.">Moment by earthquake</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/19_cumulative_seismic_moment.svg" data-title="How quickly moment accumulates" data-caption="Ranked from largest to smallest, eight earthquakes account for at least 90% of estimated seismic moment.">How quickly moment accumulates</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/17_seismic_moment_lorenz.svg" data-title="Concentration of seismic moment" data-caption="The Lorenz curve gives a Gini index of 0.943 for the catalog’s estimated moment.">Concentration of seismic moment</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/15_global_magnitude_frequency.svg" data-title="Global magnitude and frequency" data-caption="Mixing networks brings together regions with different detection limits and magnitude scales.">Global magnitude and frequency</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/16_gutenberg_richter_fit.svg" data-title="Alaska magnitude–frequency fit" data-caption="For Alaska’s local-magnitude records, the estimated completeness threshold was M 2.0. Above it, the fitted Gutenberg–Richter slope was 0.744.">Alaska magnitude–frequency fit</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/17_daily_earthquake_frequency.svg" data-title="Daily earthquake counts" data-caption="The daily count peaked at 409 on November 29 UTC.">Daily earthquake counts</a></li>
+            </ul></details>
+        </section>
+        <section id="aftershocks" class="chapter">
+          <p class="kicker">The next 40 hours</p>
+          <h2>The fault kept moving.</h2>
+          <p>On November 30 at 03:07 UTC, the M 7.4 earthquake struck 295 km east-southeast of Attu Station. Nearby activity rose from close to zero to about 12 earthquakes per hour, then tapered off.</p>
+          <figure class="study-figure"><a class="plot-link" href="restless%20earth%20project/22_aftershock_decay.svg" data-title="Aftershock decay over 40 hours" data-caption="With the first hour excluded and c fixed at one hour, the fitted Omori–Utsu exponent was 1.415." aria-label="Enlarge aftershock decay over 40 hours"><img src="restless%20earth%20project/22_aftershock_decay.svg" alt="Observed hourly aftershock rate and fitted decay curve over the first 40 hours." width="636" height="421" loading="lazy" decoding="async"><span class="enlarge">Enlarge</span></a><figcaption>Observed rates and the fitted Omori–Utsu decay curve for the Aleutian sequence.</figcaption></figure>
+          <p>I excluded the first hour from the fit and held the time offset at one hour. The estimated decay exponent was 1.415. Over this short window the decay model fit better than a constant rate (ΔAIC = 43.48).</p>
+          <details class="plots"><summary>Supporting figures <span>(2)</span></summary><ul>
+              <li><a class="plot-link" href="restless%20earth%20project/20_aftershock_spatial_distribution.svg" data-title="Locations of candidate aftershocks" data-caption="Candidate aftershocks cluster near the mainshock along the Aleutian arc.">Locations of candidate aftershocks</a></li>
+              <li><a class="plot-link" href="restless%20earth%20project/21_before_after_seismic_activity.svg" data-title="Activity before and after rupture" data-caption="Local activity rose sharply after the mainshock and fell over the following 40 hours.">Activity before and after rupture</a></li>
+            </ul></details>
+        </section>
+        <section id="atlas" class="atlas-invite">
+          <p class="kicker">Interactive event record</p><h2>Seismic atlas</h2>
+          <p>Inspect the M 7.4 epicenter, turn on nearby M 4.5+ events, or download the original row with all 22 USGS fields.</p>
+          <a class="button" href="restless%20earth%20project/seismic-atlas-source/index.html">Explore the seismic atlas</a>
+        </section>
+        <section id="sources" class="chapter sources">
+          <p class="kicker" id="conclusions">Sources &amp; slides</p><h2>Behind the analysis</h2>
+          <p>I prepared this study for <em>Introduction to Data Science</em> at Howard University in fall 2026. The results describe the USGS snapshot I downloaded on December 1. The public feed rolls forward daily.</p>
+          <div class="resource-links"><a class="text-link" href="restless%20earth%20project/earthquake%20analysis.pdf">Presentation slides <small>PDF</small></a><a class="text-link" href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_month.csv">Rolling USGS feed <small>CSV</small></a></div>
+          <p class="credit">Aleutian relief from Mapzen Terrain Tiles, using NOAA and USGS terrain data. <a href="restless%20earth%20project/seismic-atlas-source/licenses/terrain-attribution.md">Terrain provider credits</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap site-footer"><span>Prasiddha Thapa</span><a href="index.html#projects">Back to portfolio</a></footer>
+  <dialog id="figure-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-caption">
+    <div class="viewer-head"><h2 id="viewer-title"></h2><button type="button" class="close-viewer" aria-label="Close figure" autofocus>Close</button></div>
+    <div class="viewer-canvas"><img id="viewer-image" alt=""></div>
+    <p id="viewer-caption"></p>
+    <div class="viewer-actions"><button type="button" id="previous">Previous</button><button type="button" id="next">Next</button><button type="button" id="zoom" aria-pressed="false">Zoom in</button><a id="original">Original file</a></div>
+  </dialog>
+</body>
+</html>

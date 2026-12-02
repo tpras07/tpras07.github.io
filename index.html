@@ -23,25 +23,34 @@
                     <a href="https://github.com/tpras07">GitHub</a>
                 </nav>
             </div>
-            <img class="portrait" src="images/profile.jpg" alt="Prasiddha Thapa" width="200" height="240" fetchpriority="high">
+            <img class="portrait" src="images/portrait-280.webp" srcset="images/portrait-280.webp 280w, images/portrait-560.webp 560w" sizes="(max-width: 540px) 130px, (max-width: 760px) 145px, 200px" alt="Prasiddha Thapa" width="200" height="240" fetchpriority="high">
         </header>
 
-        <section class="updates" aria-labelledby="updates-title">
+        <section id="updates" class="updates" aria-labelledby="updates-title">
             <h2 class="eyebrow" id="updates-title">Updates</h2>
             <ol class="timeline">
-                <li><time datetime="2026-11-01">Sep 2026</time><p><strong>Researching under Prof. Christopher Kim.</strong></p></li>
-                <li><time datetime="2026-10-01">Aug 2026</time><p>Started my undergraduate degree at Howard.</p></li>
+                <li><time datetime="2026-09">Sep 2026</time><p><strong>Researching under Prof. Christopher Kim.</strong></p></li>
+                <li><time datetime="2026-08">Aug 2026</time><p>Started my undergraduate degree at Howard.</p></li>
                 <li><time datetime="2026-06"> Jun-Jul 2026</time><p>Participated in the 67<sup>th</sup> International Mathematical Olympaid at Shanghai (HM) and 4<sup>th</sup> International Mathematics Summer Camp at Beijing (Bronze Medal).</p></li>
             </ol>
         </section>
 
-        <section class="work" aria-label="Projects, research, and personal interests">
+        <section id="work" class="work" aria-label="Projects, research, and personal interests">
             <div class="tabs" aria-label="Explore my work">
                 <button type="button" id="tab-projects" aria-controls="projects">Projects</button>
                 <button type="button" id="tab-research" aria-controls="research">Research</button>
                 <button type="button" id="tab-personal" aria-controls="personal">Personal</button>
             </div>
             <section class="panel" id="projects" aria-labelledby="tab-projects">
+                <article class="entry" id="restless-earth">
+                    <h3><a href="restless-earth.html">Restless Earth</a></h3>
+                    <p>An exploratory analysis of 8,911 earthquakes from 30 days of USGS records (Nov 1 – Dec 1, 2026). I examined geographic distribution, reporting-network bias in review status, depth and magnitude relationships, Gutenberg–Richter scaling, and aftershocks after the M 7.4 Aleutian Islands earthquake.</p>
+                    <p class="project-links">
+                        <a href="restless-earth.html">Read the analysis &amp; Seismic Atlas →</a>
+                        <span aria-hidden="true">·</span>
+                        <a href="restless%20earth%20project/earthquake%20analysis.pdf">Presentation (PDF)</a>
+                    </p>
+                </article>
                 <article class="entry">
                     <h3><a href="https://github.com/tpras07/vectorheart">VectorHeart</a></h3>
                     <p>A research workspace bringing together a notebook, a canvas, and AI-assisted exploration.</p>

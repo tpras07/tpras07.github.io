@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Explore the epicenter, depth and measurements of the largest reviewed earthquake in a month of USGS records.">
+  <link rel="icon" href="data:,">
+  <title>Seismic Atlas · Anatomy of a seismic record</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+  <a class="skip" href="#profile">Skip to event profile</a>
+  <div class="frame">
+  <main id="profile" class="slide" tabindex="-1">
+    <section class="intro" aria-labelledby="title">
+      <div><a class="atlas-back" href="../../restless-earth.html#atlas">Restless Earth case study</a><h1 id="title">Anatomy of a seismic record</h1></div>
+      <div class="locator">
+        <img width="76" height="76" src="assets/locator.png" alt="Globe marking the Aleutian Islands in the North Pacific">
+        <div><span>North Pacific</span><p>Aleutian Islands</p></div>
+      </div>
+    </section>
+    <div class="profile-grid">
+      <section class="card geo-card" aria-labelledby="map-title">
+        <div class="card-head">
+          <h2 id="map-title">Epicenter</h2>
+          <span class="status"><svg aria-hidden="true"><use href="#check"/></svg>Reviewed</span>
+        </div>
+        <div class="map-shell">
+          <div id="map" role="group" aria-label="Interactive relief map of the western Aleutian Islands. The epicenter is at 51.7693 degrees north, 177.1494 degrees east."></div>
+          <div class="map-compass" aria-hidden="true"><span>N</span><svg viewBox="0 0 20 28"><path fill="#e1e4cd" d="m10 1 7 23-7-5z"/><path fill="#84a4a2" d="M10 1 3 24l7-5z"/></svg></div>
+          <div class="map-tools" role="group" aria-label="Map controls">
+            <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+            <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+            <button id="recenter" type="button" aria-label="Reset map view" title="Reset map view"><svg aria-hidden="true"><use href="#target"/></svg></button>
+          </div>
+          <div class="scale" aria-hidden="true"><span id="scale-text">100 km</span><i id="scale-bar"></i></div>
+        </div>
+        <div class="geo-details">
+          <p class="place" id="place">295 km ESE of Attu Station, Alaska</p>
+          <div class="coord-line"><span id="coords">51.7693° N · 177.1494° E</span><span class="dot-divider" aria-hidden="true">·</span>
+            <time id="origin" datetime="2026-11-30T03:07:41.480Z" title="Origin time in UTC">30 Nov 2026 03:07:41 UTC</time>
+          </div>
+        </div>
+      </section>
+      <section class="card depth-card" aria-labelledby="depth-title">
+        <div class="card-head"><h2 id="depth-title">Focal depth</h2></div>
+        <div id="depth-chart"></div>
+        <div class="uncertainty">
+          <dl><div><dt><i class="band-key" aria-hidden="true"></i>Depth uncertainty</dt><dd id="depth-error">±1.841 km</dd></div><div><dt>Horizontal error</dt><dd id="horizontal-error">7.63 km</dd></div></dl>
+        </div>
+      </section>
+      <section class="card measure-card" aria-labelledby="measure-title">
+        <div class="card-head"><h2 id="measure-title">Magnitude</h2></div>
+        <div class="magnitude">
+          <div class="mag-main"><strong id="mag">7.4</strong><span class="mag-type" id="mag-type">Mww</span></div>
+          <p>W-phase moment magnitude</p>
+          <div id="distribution" role="img" aria-label="Histogram of magnitudes in the reviewed catalog, with the selected event marked at magnitude 7.4."></div>
+          <div class="chart-caption">Magnitude distribution · reviewed earthquakes</div>
+        </div>
+        <div class="observations">
+          <h3 class="eyebrow">Measurements</h3>
+          <dl class="rows" id="measurements"></dl>
+        </div>
+      </section>
+    </div>
+    <footer class="catalog-foot">
+      <div class="source"><button class="credits-open" type="button" title="Sources and map credits">USGS Earthquake Catalog</button><span aria-hidden="true">·</span><span id="catalog-window">01 Nov – 01 Dec 2026</span><span aria-hidden="true">·</span><span>Mapzen relief</span></div>
+      <div class="record-end"><span>Event <b id="event-id">us6000uee5</b></span>
+        <details class="record-tools">
+          <summary>Record tools</summary>
+          <div class="tools-menu">
+            <label><input type="checkbox" id="nearby">Nearby M4.5+ events</label>
+            <button type="button" class="guide-open">Field guide</button>
+            <button type="button" id="export-record">Download event CSV</button>
+          </div>
+        </details>
+      </div>
+    </footer>
+  </main>
+  </div>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <header class="dialog-head"><div><span class="eyebrow">USGS catalog</span><h2 id="guide-title">Field guide</h2></div><button class="close" type="button" aria-label="Close field guide"><svg aria-hidden="true"><use href="#close"/></svg></button></header>
+    <div class="dialog-body"><p class="dialog-intro">Read the original values for this earthquake alongside their catalog definitions. Times are in UTC.</p><div id="field-groups"></div>
+      <p class="source-link">Definitions adapted from the <a href="https://earthquake.usgs.gov/data/comcat/data-eventterms.php" target="_blank" rel="noopener">USGS ComCat event terms</a>.</p></div>
+  </dialog>
+  <dialog id="credits" aria-labelledby="credits-title">
+    <header class="dialog-head"><div><span class="eyebrow">Seismic Atlas</span><h2 id="credits-title">Sources &amp; map credits</h2></div><button class="close" type="button" aria-label="Close sources"><svg aria-hidden="true"><use href="#close"/></svg></button></header>
+    <div class="dialog-body prose">
+      <h3>Earthquake catalog</h3><p id="selection-method"></p>
+      <p>The map toggle adds other reviewed earthquakes of M4.5 or greater in the mapped area and date window. Hover over a point or tap it for its magnitude, time and depth.</p>
+      <p>The depth section uses the catalog’s depth reference. The shaded band and whisker span the reported depth error. The magnitude histogram counts earthquakes in half-unit bins using a linear count scale.</p>
+      <p><a href="https://earthquake.usgs.gov/data/comcat/" target="_blank" rel="noopener">USGS Comprehensive Earthquake Catalog</a></p>
+      <h3>Relief &amp; cartography</h3>
+      <p>Shading, coastlines and 500 m contours were rendered from <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen Terrain Tiles</a>. Global ETOPO1 terrain data courtesy of NOAA/NESDIS/NCEI. U.S. 3DEP and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. The map uses a continuous Web Mercator projection across the date line.</p>
+      <p>Globe coastlines from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. Interactive charts by <a href="https://plotly.com/javascript/" target="_blank" rel="noopener">Plotly.js</a>. Full <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">terrain provider credits</a>.</p>
+    </div>
+  </dialog>
+  <noscript><p>This profile uses JavaScript to draw the map and show the catalog fields. Enable JavaScript to explore the record.</p></noscript>
+  <script src="data.js"></script>
+  <script src="assets/plotly-basic-3.1.0.min.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>
