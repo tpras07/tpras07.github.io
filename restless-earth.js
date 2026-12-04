@@ -16,10 +16,10 @@ function showFigure(index) {
   current = (index + links.length) % links.length;
   const link = links[current];
   document.getElementById('viewer-title').textContent = link.dataset.title;
-  document.getElementById('viewer-caption').textContent = link.dataset.caption;
+  document.getElementById('viewer-caption').textContent = link.dataset.caption || link.closest('figure').querySelector('figcaption').textContent;
   document.getElementById('original').href = link.href;
-  image.alt = link.dataset.title;
-  image.src = link.dataset.preview || link.href;
+  image.alt = link.querySelector('img')?.alt || link.dataset.title;
+  image.src = link.href;
   setZoom(false);
 }
 
